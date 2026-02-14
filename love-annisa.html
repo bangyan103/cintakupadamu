@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Love Annisa</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    overflow: hidden;
+    height: 100vh;
+}
+
+/* TEKS */
+.text {
+    position: absolute;
+    color: pink;
+    font-size: 20px;
+    font-weight: bold;
+    text-shadow: 0 0 10px pink;
+    white-space: nowrap;
+}
+
+/* FLOWER */
+.flower {
+    position: absolute;
+    top: -50px;
+    font-size: 24px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<script>
+const jumlahTeks = 12; // jumlah tulisan
+let texts = [];
+
+/* BUAT BANYAK TEKS */
+for (let i = 0; i < jumlahTeks; i++) {
+    let div = document.createElement("div");
+    div.className = "text";
+    div.innerText = "I LOVE YOU ANNISA 💖";
+    document.body.appendChild(div);
+    texts.push({
+        el: div,
+        offset: i * 0.5
+    });
+}
+
+let angle = 0;
+
+/* ANIMASI GERAK DI JALUR LOVE */
+function animate() {
+    angle += 0.01;
+
+    texts.forEach(t => {
+        let a = angle + t.offset;
+
+        let x = 16 * Math.pow(Math.sin(a), 3);
+        let y = 13 * Math.cos(a) - 5 * Math.cos(2*a)
+              - 2 * Math.cos(3*a) - Math.cos(4*a);
+
+        t.el.style.left = (window.innerWidth/2 + x * 15) + "px";
+        t.el.style.top  = (window.innerHeight/2 - y * 15) + "px";
+    });
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+
+/* BUNGA JATUH */
+function createFlower() {
+    const flower = document.createElement("div");
+    flower.classList.add("flower");
+    flower.innerText = "🌸";
+
+    flower.style.left = Math.random() * window.innerWidth + "px";
+    flower.style.animationDuration = (3 + Math.random() * 5) + "s";
+    flower.style.fontSize = (20 + Math.random() * 20) + "px";
+
+    document.body.appendChild(flower);
+
+    setTimeout(() => {
+        flower.remove();
+    }, 8000);
+}
+
+setInterval(createFlower, 400);
+</script>
+
+</body>
+</html>
